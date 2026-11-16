@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "bash",
+      "args": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && nvm use --silent && exec npx -y chrome-devtools-mcp@1.11.0 --isolated"
+      ]
+    }
+  }
+}
