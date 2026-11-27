@@ -15,6 +15,8 @@ npm install
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm run start   # serve o build de produção
+npm run lint    # verifica o código com ESLint (lint:fix corrige)
+npm run format  # formata os arquivos com Prettier (format:check só verifica)
 ```
 
 ## Arquitetura

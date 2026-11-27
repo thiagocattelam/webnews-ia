@@ -30,9 +30,9 @@ export default async function Page() {
       <h1>TabNews</h1>
       <p className="descricao">
         Estamos nesse exato momento reconstruindo o TabNews pelo{" "}
-        <a href="https://curso.dev">curso.dev/IA</a>. Um lugar na internet
-        para quem trabalha com tecnologia e precisa consumir conteúdos com
-        valor concreto
+        <a href="https://curso.dev">curso.dev/IA</a>. Um lugar na internet para
+        quem trabalha com tecnologia e precisa consumir conteúdos com valor
+        concreto
       </p>
       {total !== null && (
         <p className="total">
