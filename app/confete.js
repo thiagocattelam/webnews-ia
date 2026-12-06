@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 
-export default function Confete() {
+export default function Confete({ ativo }) {
+  if (!ativo) {
+    return null;
+  }
+
   useEffect(() => {
     // Carrega a biblioteca só no navegador, depois da página pronta,
     // para não pesar no bundle inicial.
