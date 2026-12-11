@@ -4,7 +4,7 @@ export async function GET() {
   const atualizadoEm = new Date().toISOString();
 
   const resultadoVersao = await database.consultar("SHOW server_version;");
-  const versao = "16.0"; // ERRO PROPOSITAL para validar o quality gate (real: resultadoVersao.rows[0].server_version)
+  const versao = resultadoVersao.rows[0].server_version;
 
   const resultadoMaximo = await database.consultar("SHOW max_connections;");
   const maximoDeConexoes = Number(resultadoMaximo.rows[0].max_connections);
