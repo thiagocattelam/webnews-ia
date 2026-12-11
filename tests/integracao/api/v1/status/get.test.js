@@ -16,3 +16,9 @@ describe("GET /api/v1/status", () => {
     expect(bancoDeDados.conexoes_abertas).toBe(1);
   });
 });
+
+describe("GET /api/v1/status (teste sem expect)", () => {
+  test("chama a rota sem verificar nada", async () => {
+    await fetch("http://localhost:3000/api/v1/status");
+  });
+});
