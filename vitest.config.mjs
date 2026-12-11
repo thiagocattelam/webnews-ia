@@ -5,6 +5,8 @@ export default defineConfig({
     environment: "node",
     include: ["**/*.test.{js,mjs,jsx}"],
     exclude: ["node_modules/**", ".next/**"],
+    globalSetup: ["tests/orquestrador.js"],
+    testTimeout: 60_000,
     passWithNoTests: true,
   },
 });

@@ -18,11 +18,22 @@ npm run start   # serve o build de produção
 npm run lint    # verifica o código com ESLint (lint:fix corrige)
 npm run format  # formata os arquivos com Prettier (format:check só verifica)
 npm test        # roda os testes com Vitest (test:watch para modo watch)
+npm run services:up    # sobe o PostgreSQL local no Docker (services:stop/services:down)
 ```
 
 ## Arquitetura
 
 Aplicação Next.js com App Router, escrita em JavaScript. As rotas ficam em `app/`.
+
+- Banco de dados: PostgreSQL 19.0 no Docker, definido em `infra/compose.yaml`. As credenciais locais ficam em `.env.development` (porta 5433 no host).
+- Acesso ao banco: `infra/database.js`. O alias `@/` aponta para a raiz do projeto.
+- API: rotas em `app/api/v1/`. `GET /api/v1/status` retorna a data e hora atual e a versão, o máximo de conexões e as conexões abertas do banco.
+
+## Testes
+
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade (nada de mocks).
+- Os testes ficam em `tests/integracao/`, espelhando o caminho da rota (ex.: `tests/integracao/api/v1/status/get.test.js`).
+- `tests/orquestrador.js` (globalSetup do Vitest) sobe o banco, espera ele ficar pronto e inicia o `next dev` se o servidor ainda não estiver rodando em `localhost:3000`.
 
 ## Convenções
 
