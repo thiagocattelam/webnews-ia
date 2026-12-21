@@ -26,7 +26,7 @@ npm run services:up    # sobe o PostgreSQL local no Docker (services:stop/servic
 Aplicação Next.js com App Router, escrita em JavaScript. As rotas ficam em `app/`.
 
 - Banco de dados: PostgreSQL 19.0 no Docker, definido em `infra/compose.yaml`. As credenciais locais ficam em `.env.development` (porta 5433 no host).
-- Acesso ao banco: `infra/database.js`. O alias `@/` aponta para a raiz do projeto.
+- Acesso ao banco: `infra/database.js`. Se `DATABASE_URL` existir (ex.: Neon na Vercel), ela é usada com SSL no lugar das variáveis `POSTGRES_*`. O alias `@/` aponta para a raiz do projeto.
 - API: rotas em `app/api/v1/`. `GET /api/v1/status` retorna a data e hora atual e a versão, o máximo de conexões e as conexões abertas do banco.
 
 ## Testes

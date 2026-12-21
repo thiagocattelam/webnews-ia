@@ -9,10 +9,9 @@ export async function GET() {
   const resultadoMaximo = await database.consultar("SHOW max_connections;");
   const maximoDeConexoes = Number(resultadoMaximo.rows[0].max_connections);
 
-  const resultadoAbertas = await database.consultar({
-    text: "SELECT count(*)::int AS conexoes FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  const resultadoAbertas = await database.consultar(
+    "SELECT count(*)::int AS conexoes FROM pg_stat_activity WHERE datname = current_database();",
+  );
   const conexoesAbertas = resultadoAbertas.rows[0].conexoes;
 
   return Response.json({
