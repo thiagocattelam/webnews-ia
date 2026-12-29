@@ -8,5 +8,6 @@ export default defineConfig({
     globalSetup: ["tests/orquestrador.js"],
     testTimeout: 60_000,
     passWithNoTests: true,
+    expect: { requireAssertions: true },
   },
 });
