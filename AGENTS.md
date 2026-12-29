@@ -39,3 +39,10 @@ Aplicação Next.js com App Router, escrita em JavaScript. As rotas ficam em `ap
 
 - Código e textos da interface em português, incluindo nomes de variáveis e funções.
 - Site em `pt-BR`.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Nunca faça commit direto na `main`: toda mudança entra por branch e Pull Request.
+- Sempre crie a branch a partir da `main` atualizada: `git switch main && git pull --ff-only`, depois `git switch -c nome-da-branch`.
+- Só faça o merge com os checks do CI passando.
+- Depois do merge, apague a branch local e a remota para não deixar nada pendurado: `gh pr merge --merge --delete-branch`, depois `git switch main && git pull --ff-only --prune`. Confira com `git branch -a`.
